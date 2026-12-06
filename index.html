@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IHCI Units 13 & 14 Interactive Quiz Reviewer</title>
+  <!-- Load Tailwind CSS for clean, responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & Patrick Hand fonts for crisp readability + sticky-note charm -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Base typography and smooth scrolling */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      scroll-behavior: smooth;
+    }
+
+    /* Sticky-note card elevation and subtle folded-corner accent */
+    .sticky-card {
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sticky-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Unit 13 Warm Amber/Yellow Sticky Theme */
+    .note-u13 {
+      background: linear-gradient(180deg, #fefce8 0%, #fef9c3 100%);
+      border: 1px solid #fde047;
+      border-top: 6px solid #eab308;
+    }
+
+    /* Unit 14 Crisp Sky/Indigo Sticky Theme */
+    .note-u14 {
+      background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
+      border: 1px solid #93c5fd;
+      border-top: 6px solid #2563eb;
+    }
+
+    /* Custom subtle scrollbar for tables */
+    .table-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    /* Print optimization for last-minute paper review */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .sticky-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header & Navigation Controls -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Course & Title -->
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">USTP • CITC • Dept. of IT</span>
+            <span>Instructor: Arnel Edo</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+            IHCI Quiz Reviewer: <span class="text-amber-600">Unit 13</span> &amp; <span class="text-blue-600">Unit 14</span>
+          </h1>
+        </div>
+
+        <!-- Search Input & Print Button -->
+        <div class="flex items-center gap-2 no-print">
+          <div class="relative flex-1 sm:w-64">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Filter topics (e.g., SUS, Fitts, KLM)..."
+              aria-label="Filter study notes"
+              class="w-full pl-9 pr-8 py-2 text-sm bg-slate-100 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z" />
+            </svg>
+            <button
+              id="clearSearchBtn"
+              type="button"
+              title="Clear search"
+              class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-sm font-bold"
+            >
+              ✕
+            </button>
+          </div>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 active:scale-95 transition shrink-0"
+          >
+            🖨️ Print
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <nav aria-label="Unit Filter Tabs" class="flex flex-wrap items-center gap-2 mt-4 no-print">
+        <button
+          type="button"
+          data-filter="all"
+          class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white shadow-sm transition"
+        >
+          All Units (13 &amp; 14)
+        </button>
+        <button
+          type="button"
+          data-filter="unit13"
+          class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 transition"
+        >
+          🟨 Unit 13: Asking Users &amp; Experts
+        </button>
+        <button
+          type="button"
+          data-filter="unit14"
+          class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-100 text-blue-900 hover:bg-blue-200 transition"
+        >
+          🟦 Unit 14: User Evaluation &amp; Modeling
+        </button>
+        <button
+          type="button"
+          data-filter="tables"
+          class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200 transition"
+        >
+          📊 Quick Comparison Tables
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Study Board Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+      <p class="text-lg font-bold text-slate-700">No matching sticky notes found</p>
+      <p class="text-sm text-slate-500 mt-1">Try searching for keywords like <em>SUS, Nielsen, Cognitive, GOMS, KLM, Fitts,</em> or <em>A/B</em>.</p>
+      <button
+        type="button"
+        id="resetAllBtn"
+        class="mt-4 px-4 py-2 text-sm font-semibold bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- =========================================================
+         UNIT 13 SECTION: ASKING USERS AND EXPERTS
+         ========================================================= -->
+    <section id="section-unit13" data-unit-section="unit13" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-amber-300">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-200 text-amber-900">
+            Unit 13
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Asking Users and Experts</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Gathering evidence-based feedback via user inquiry (interviews, focus groups, surveys) and expert inspections (heuristics &amp; walkthroughs).
+        </p>
+      </div>
+
+      <!-- Unit 13 Sticky Notes Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Note 13.1: Why Input Matters & Evaluation Goals -->
+        <article class="sticky-card note-u13 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit13">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-lg">13.1 Overview</span>
+              <span class="text-lg" aria-hidden="true">🎯</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Why Input Matters &amp; Evaluation Goals</h3>
+            <ul class="space-y-2 text-sm text-slate-800 leading-relaxed">
+              <li><strong>Evidence-Based Decisions:</strong> Grounds design choices in real user/expert experience rather than guesswork.</li>
+              <li><strong>What Feedback Reveals:</strong> Surfaces unmet needs, pain points, usability flaws, and learning hurdles.</li>
+              <li><strong>Pick Deliberately:</strong> Choose methods based on your <em>goal</em>, <em>project stage</em>, <em>available time</em>, and <em>people</em>.</li>
+              <li><strong>Tradeoffs at a Glance:</strong>
+                <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-700">
+                  <li><strong>Interviews:</strong> Rich depth, but time-heavy &amp; subjective.</li>
+                  <li><strong>Questionnaires:</strong> Scale to many users fast, but cannot probe unclear answers.</li>
+                  <li><strong>Expert Reviews:</strong> Fast &amp; low-cost, yet may miss real-world use context.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-amber-300/60 text-xs font-semibold text-amber-900">
+            💡 Golden Rule: Combine methods (triangulate) to balance depth, scale, and speed.
+          </div>
+        </article>
+
+        <!-- Note 13.2: Interview Styles & Habits -->
+        <article class="sticky-card note-u13 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit13">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-lg">13.2 User Inquiry</span>
+              <span class="text-lg" aria-hidden="true">🎙️</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Interview Styles &amp; Better Habits</h3>
+            <div class="space-y-2.5 text-sm text-slate-800">
+              <div class="bg-white/70 rounded-xl p-2.5 border border-amber-200">
+                <p class="font-bold text-slate-900">3 Interview Styles:</p>
+                <ul class="list-disc pl-4 mt-1 space-y-1">
+                  <li><strong>Structured:</strong> Same questions in the exact same order &rarr; <em>best for consistent comparisons</em>.</li>
+                  <li><strong>Semi-Structured:</strong> Uses a core guide + flexible follow-ups &rarr; <em>best balance of consistency &amp; depth</em>.</li>
+                  <li><strong>Unstructured:</strong> Open conversation &rarr; <em>best for early discovery &amp; exploring experiences</em>.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-slate-900">4 Better Interview Habits:</p>
+                <ol class="list-decimal pl-5 mt-1 space-y-1">
+                  <li><strong>Start with trust:</strong> Begin with simple questions for a relaxed tone.</li>
+                  <li><strong>Ask, then listen:</strong> Use open prompts; let them finish without interrupting.</li>
+                  <li><strong>Go deeper:</strong> Probe gently with <em>"Why?"</em> and <em>"Tell me more."</em></li>
+                  <li><strong>Stay neutral:</strong> Avoid approval/disapproval; take notes or record with permission.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 13.3: Interview Question Types & Focus Groups -->
+        <article class="sticky-card note-u13 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit13">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-lg">13.3 Inquiry Techniques</span>
+              <span class="text-lg" aria-hidden="true">👥</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Question Types &amp; Focus Groups</h3>
+            <div class="space-y-3 text-sm text-slate-800">
+              <div>
+                <p class="font-bold text-slate-900">6 Interview Question Types:</p>
+                <ul class="list-disc pl-5 mt-1 space-y-0.5">
+                  <li><strong>Open-ended:</strong> Invites stories revealing goals &amp; frustrations.</li>
+                  <li><strong>Closed:</strong> Pins down facts (frequency, counts, choices).</li>
+                  <li><strong>Probing:</strong> Uncovers the reasons behind user actions.</li>
+                  <li><strong>Hypothetical:</strong> Explores needs if a new feature existed.</li>
+                  <li><strong>Comparison:</strong> Surfaces differences vs. older tools used.</li>
+                  <li><strong>Devil’s Advocate:</strong> Challenges opinions to reveal stronger evidence.</li>
+                </ul>
+              </div>
+              <div class="bg-white/70 rounded-xl p-2.5 border border-amber-200">
+                <p class="font-bold text-slate-900">Focus Group Basics (5–10 People):</p>
+                <ul class="list-disc pl-4 mt-1 space-y-0.5">
+                  <li><strong>Pros:</strong> Captures diverse views fast; participants spark ideas off each other.</li>
+                  <li><strong>Risks:</strong> Loud voices dominate quieter ones; <strong>groupthink</strong> pushes safer/less honest answers; harder to analyze individual patterns.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 13.4: Questionnaires Pros, Limits & Formats -->
+        <article class="sticky-card note-u13 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit13">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-lg">13.4 Surveys</span>
+              <span class="text-lg" aria-hidden="true">📋</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Questionnaires: Design &amp; Tradeoffs</h3>
+            <div class="space-y-2.5 text-sm text-slate-800">
+              <p><strong>Strengths:</strong> Low cost at scale, quantifiable results, anonymity encourages honesty.</p>
+              <p><strong>Limits:</strong> No follow-ups on unclear answers, low participation/misread items distort data, <strong>self-reporting &ne; actual behavior</strong>.</p>
+              <div class="bg-white/70 rounded-xl p-2.5 border border-amber-200">
+                <p class="font-bold text-slate-900">4 Question Formats:</p>
+                <ul class="list-disc pl-4 mt-1 space-y-0.5">
+                  <li><strong>Closed-ended:</strong> Yes/No or multiple-choice selections.</li>
+                  <li><strong>Rating / Likert Scales:</strong> Measures agreement/intensity on a numbered scale.</li>
+                  <li><strong>Ranking Questions:</strong> Orders items to reveal priorities &amp; tradeoffs.</li>
+                  <li><strong>Open-ended Prompts:</strong> Respondents explain in their own words.</li>
+                </ul>
+              </div>
+              <p class="text-xs text-slate-700">
+                <strong>Clear Wording Rules:</strong> Remove leading bias • Ask 1 thing at a time • Use simple language (no jargon) • Don't assume feature usage.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 13.5: Standard Usability Survey Tools & SUS -->
+        <article class="sticky-card note-u13 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit13">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-lg">13.5 Survey Tools</span>
+              <span class="text-lg" aria-hidden="true">📏</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Standard Usability Survey Tools</h3>
+            <ul class="space-y-1.5 text-sm text-slate-800">
+              <li><strong>SUS (System Usability Scale):</strong> <strong>10 items</strong> — quick overall usability score.</li>
+              <li><strong>CSUQ (Computer System Usability Questionnaire):</strong> <strong>19 items</strong> — broader system usability check.</li>
+              <li><strong>UEQ (User Experience Questionnaire):</strong> <strong>26 items</strong> — wider UX beyond usability.</li>
+              <li><strong>QUIS (Questionnaire for User Interaction Satisfaction):</strong> <strong>27+ items</strong> — detailed interaction satisfaction.</li>
+            </ul>
+
+            <div class="mt-3 bg-white/80 rounded-xl p-3 border border-amber-300">
+              <p class="text-xs font-extrabold uppercase tracking-wide text-amber-900 mb-1">High-Yield: SUS Score Basics</p>
+              <p class="text-xs text-slate-700 mb-2">10 statements rated on a <strong>5-point scale</strong>, alternating positive &amp; negative wording to reduce bias. Converted to <strong>0–100</strong>:</p>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-xs font-bold">
+                <div class="p-1.5 rounded-lg bg-red-100 text-red-800 border border-red-200">
+                  &lt; 50<br /><span class="font-normal">Poor</span>
+                </div>
+                <div class="p-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">
+                  ~ 68<br /><span class="font-normal">Average</span>
+                </div>
+                <div class="p-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  &gt; 80<br /><span class="font-normal">Strong</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 13.6: Heuristic Evaluation & Nielsen's Heuristics -->
+        <article class="sticky-card note-u13 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit13">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-lg">13.6 Expert Review</span>
+              <span class="text-lg" aria-hidden="true">🔍</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Heuristic Evaluation Process</h3>
+            <ol class="list-decimal pl-5 space-y-1 text-sm text-slate-800 mb-3">
+              <li><strong>Setup Team:</strong> Recruit <strong>3–5 evaluators</strong>; brief on product &amp; heuristics.</li>
+              <li><strong>Independent Inspection:</strong> Each expert reviews <em>alone</em> (avoids group influence) &amp; logs heuristic violations.</li>
+              <li><strong>Combine &amp; Act:</strong> Merge findings, remove duplicates, agree on severity, prioritize fixes.</li>
+            </ol>
+            <div class="bg-white/70 rounded-xl p-2.5 border border-amber-200 text-xs space-y-1 text-slate-800">
+              <p class="font-bold text-slate-900 text-sm">Nielsen's 5 Core Heuristic Pillars:</p>
+              <p>🧭 <strong>Orientation:</strong> Clear system status &amp; familiar real-world language.</p>
+              <p>🎛️ <strong>Control &amp; Consistency:</strong> Easy undo/exit &amp; consistent standards.</p>
+              <p>🛡️ <strong>Error Prevention:</strong> Prevent mistakes upfront; recognition over recall.</p>
+              <p>⚡ <strong>Efficiency:</strong> Shortcuts for frequent users &amp; minimal design.</p>
+              <p>🛟 <strong>Help &amp; Recovery:</strong> Plain-language errors &amp; accessible help.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 13.7: Severity Scale (0-4) & Documenting Issues -->
+        <article class="sticky-card note-u13 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit13">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-lg">13.7 Severity Scale</span>
+              <span class="text-lg" aria-hidden="true">🔥</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Nielsen's Severity Scale (0–4)</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-800">
+              <li class="flex items-start gap-2 bg-white/70 p-2 rounded-lg border border-slate-200">
+                <span class="font-extrabold px-2 py-0.5 rounded bg-slate-200 text-slate-800">0</span>
+                <span><strong>No Issue:</strong> Not a usability problem at all.</span>
+              </li>
+              <li class="flex items-start gap-2 bg-white/70 p-2 rounded-lg border border-sky-200">
+                <span class="font-extrabold px-2 py-0.5 rounded bg-sky-200 text-sky-900">1</span>
+                <span><strong>Cosmetic:</strong> Fix only if extra time allows.</span>
+              </li>
+              <li class="flex items-start gap-2 bg-white/70 p-2 rounded-lg border border-amber-200">
+                <span class="font-extrabold px-2 py-0.5 rounded bg-amber-200 text-amber-900">2</span>
+                <span><strong>Minor:</strong> Low priority fix.</span>
+              </li>
+              <li class="flex items-start gap-2 bg-white/70 p-2 rounded-lg border border-orange-300">
+                <span class="font-extrabold px-2 py-0.5 rounded bg-orange-200 text-orange-900">3</span>
+                <span><strong>Major:</strong> High priority—fix <em>before</em> release.</span>
+              </li>
+              <li class="flex items-start gap-2 bg-white/70 p-2 rounded-lg border border-red-300">
+                <span class="font-extrabold px-2 py-0.5 rounded bg-red-200 text-red-900">4</span>
+                <span><strong>Catastrophic:</strong> Imperative—fix <em>immediately</em>.</span>
+              </li>
+            </ul>
+            <p class="mt-3 text-xs text-slate-700">
+              <strong>Issue Report Checklist:</strong> Exact screen/element + Violated heuristic + Severity rating + Evidence &amp; actionable fix.
+            </p>
+          </div>
+        </article>
+
+        <!-- Note 13.8: Cognitive & Pluralistic Walkthroughs -->
+        <article class="sticky-card note-u13 rounded-2xl p-5 shadow-sm flex flex-col justify-between md:col-span-2" data-unit="unit13">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/80 px-2.5 py-0.5 rounded-lg">13.8 Walkthroughs</span>
+              <span class="text-lg" aria-hidden="true">👣</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-3">Cognitive vs. Pluralistic Walkthroughs</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-800">
+              <div class="bg-white/75 rounded-xl p-3.5 border border-amber-200">
+                <p class="font-bold text-slate-900 mb-1">🧠 Cognitive Walkthrough (Novice Learnability)</p>
+                <p class="text-xs text-slate-600 mb-2">Checks if a <strong>first-time user</strong> can complete a task without training. Steps: Define users/tasks &rarr; Write ideal action sequence &rarr; Ask <strong>4 questions at every step</strong>:</p>
+                <ol class="list-decimal pl-4 space-y-1 text-xs font-medium text-slate-800">
+                  <li>Will the user aim for the <strong>correct outcome</strong> at this moment?</li>
+                  <li>Will they <strong>notice</strong> the correct action is available?</li>
+                  <li>Will they <strong>understand</strong> that action produces the outcome?</li>
+                  <li>After acting, will <strong>feedback</strong> clearly show progress?</li>
+                </ol>
+              </div>
+              <div class="bg-white/75 rounded-xl p-3.5 border border-amber-200 flex flex-col justify-between">
+                <div>
+                  <p class="font-bold text-slate-900 mb-1">🤝 Pluralistic Walkthrough (Group Alignment)</p>
+                  <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-800 mt-2">
+                    <li><strong>Who Joins:</strong> Users, developers, and usability experts in one session.</li>
+                    <li><strong>How It Runs:</strong> Share a task scenario &rarr; everyone individually writes down their next step &rarr; compare answers as a group to spot mismatches early.</li>
+                    <li><strong>Benefit:</strong> Combines multiple perspectives and adds direct user input early in design.</li>
+                  </ul>
+                </div>
+                <div class="mt-3 pt-2 border-t border-amber-200 text-xs font-semibold text-amber-900">
+                  Timing Tip: Cognitive walkthrough = early learnability; Think-aloud = later real-use issues.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         UNIT 14 SECTION: USER EVALUATION AND MODELING
+         ========================================================= -->
+    <section id="section-unit14" data-unit-section="unit14" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-blue-300">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-blue-200 text-blue-900">
+            Unit 14
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">User Evaluation and Modeling</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Empirical user testing, controlled experiments, predictive models (GOMS, KLM, Fitts' Law), and real-world usage analytics.
+        </p>
+      </div>
+
+      <!-- Unit 14 Sticky Notes Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Note 14.1: User Testing & Core Usability Metrics -->
+        <article class="sticky-card note-u14 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit14">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-200/80 px-2.5 py-0.5 rounded-lg">14.1 User Testing</span>
+              <span class="text-lg" aria-hidden="true">🧪</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">User Testing &amp; Usability Metrics</h3>
+            <p class="text-xs text-slate-700 mb-2.5">
+              Observing representative users doing realistic, goal-based tasks in normal conditions to catch hesitations, errors, and breakdowns.
+            </p>
+            <div class="bg-white/75 rounded-xl p-2.5 border border-blue-200 text-xs mb-3">
+              <p class="font-bold text-slate-900">3-Phase Process:</p>
+              <p class="mt-0.5"><strong>1. Plan:</strong> Set goals, recruit users, write tasks. &rarr; <strong>2. Run:</strong> Neutral instructions, observe &amp; record. &rarr; <strong>3. Analyze:</strong> Compute metrics &amp; prioritize fixes.</p>
+            </div>
+            <div class="space-y-1.5 text-sm text-slate-800">
+              <p class="font-bold text-slate-900">Key Usability Metrics:</p>
+              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                <li><strong>Effectiveness:</strong> Task completion/failure rate &amp; error counts.</li>
+                <li><strong>Efficiency:</strong> Time on task &amp; click counts (reveals extra steps).</li>
+                <li><strong>Satisfaction &amp; Learnability:</strong> Comfort ratings + repeating tasks across trials to measure improvement.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 14.2: Controlled Experiments & Design Types -->
+        <article class="sticky-card note-u14 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit14">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-200/80 px-2.5 py-0.5 rounded-lg">14.2 Experiments</span>
+              <span class="text-lg" aria-hidden="true">⚖️</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Controlled Experiments &amp; Designs</h3>
+            <div class="text-xs text-slate-800 space-y-1 mb-3">
+              <p><strong>Independent Variable (IV):</strong> What you change (e.g., UI version).</p>
+              <p><strong>Dependent Variable (DV):</strong> What you measure (e.g., task time, errors).</p>
+              <p><strong>Hypothesis &amp; Control:</strong> Predicts impact vs. a baseline control condition.</p>
+            </div>
+            <div class="space-y-2 text-xs text-slate-800">
+              <div class="bg-white/75 p-2.5 rounded-xl border border-blue-200">
+                <p class="font-bold text-slate-900">Between-Subjects Design</p>
+                <p>Different participants per condition. <em>Pro:</em> No learning/carryover effects. <em>Con:</em> Needs more participants.</p>
+              </div>
+              <div class="bg-white/75 p-2.5 rounded-xl border border-blue-200">
+                <p class="font-bold text-slate-900">Within-Subjects Design</p>
+                <p>Same participants try all conditions. <em>Pro:</em> Fewer users needed; controls individual skill differences. <em>Con:</em> Risk of <strong>order effects</strong> (must counterbalance sequence).</p>
+              </div>
+              <div class="bg-white/75 p-2 rounded-xl border border-blue-200">
+                <p><strong>Mixed Design:</strong> Combines both between- and within-subjects factors.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 14.3: A/B Testing & Predictive Modeling Intro -->
+        <article class="sticky-card note-u14 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit14">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-200/80 px-2.5 py-0.5 rounded-lg">14.3 A/B &amp; Models</span>
+              <span class="text-lg" aria-hidden="true">🔀</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">A/B Testing &amp; Predictive Modeling</h3>
+            <div class="bg-white/75 p-3 rounded-xl border border-blue-200 text-xs text-slate-800 space-y-1 mb-3">
+              <p class="font-bold text-sm text-slate-900">A/B Testing Basics</p>
+              <p>• Build two versions (<strong>A</strong> vs. <strong>B</strong>) keeping everything else identical.</p>
+              <p>• Randomly assign live visitors to A or B to avoid bias.</p>
+              <p>• Track clicks, time, &amp; conversions; pick the statistically significant winner.</p>
+            </div>
+            <div class="text-sm text-slate-800 space-y-1.5">
+              <p class="font-bold text-slate-900">Why Use Predictive Models?</p>
+              <p class="text-xs text-slate-700">Estimate human performance <strong>early</strong> without running live user sessions—great for comparing UI alternatives fast.</p>
+              <ul class="list-disc pl-5 text-xs space-y-1">
+                <li><strong>GOMS:</strong> Maps goals, operators, methods, &amp; selection rules.</li>
+                <li><strong>KLM:</strong> Sums low-level step times (keystrokes, pointing, mental prep).</li>
+                <li><strong>Fitts' Law:</strong> Predicts pointing time from target size &amp; distance.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 14.4: GOMS & KLM Deep Dive -->
+        <article class="sticky-card note-u14 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit14">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-200/80 px-2.5 py-0.5 rounded-lg">14.4 GOMS &amp; KLM</span>
+              <span class="text-lg" aria-hidden="true">⏱️</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">GOMS &amp; KLM Time Prediction</h3>
+            <ul class="space-y-1 text-xs sm:text-sm text-slate-800 mb-3">
+              <li><strong>G (Goals):</strong> Desired user outcome (e.g., <em>Copy text</em>).</li>
+              <li><strong>O (Operators):</strong> Smallest atomic steps (click, point, keypress).</li>
+              <li><strong>M (Methods):</strong> Operator sequences completing a goal (Menu vs. Shortcut).</li>
+              <li><strong>S (Selection Rules):</strong> Context rules choosing a method (Experts &rarr; <code>Ctrl+C</code>; Novices &rarr; Edit menu).</li>
+            </ul>
+            <div class="bg-white/85 rounded-xl p-3 border border-blue-300 text-xs space-y-1.5">
+              <p class="font-extrabold uppercase tracking-wide text-blue-900">Exam Example: KLM Save Time</p>
+              <p><strong>1. Menu Path (<code>File &rarr; Save</code>):</strong><br />
+                Mental step (<code>1.35s</code>) + Pointing (<code>2.20s</code>) + 2 Clicks (<code>0.20s</code>) = <span class="font-bold text-red-700">3.75 seconds</span>
+              </p>
+              <p><strong>2. Shortcut Path (<code>Ctrl+S</code>):</strong><br />
+                Mental commit + Keypress = <span class="font-bold text-emerald-700">1.55 seconds</span>
+              </p>
+              <p class="pt-1 border-t border-blue-200 font-semibold text-blue-950">
+                ⚡ Result: <code>Ctrl+S</code> saves <strong>2.20 seconds</strong> every save!
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 14.5: Fitts' Law & UI Design Implications -->
+        <article class="sticky-card note-u14 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit14">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-200/80 px-2.5 py-0.5 rounded-lg">14.5 Fitts' Law</span>
+              <span class="text-lg" aria-hidden="true">🎯</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Fitts' Law &amp; Target Design</h3>
+            <p class="text-xs text-slate-800 mb-2.5">
+              Predicts time to point and click based on <strong>Target Distance (D)</strong> and <strong>Target Size (W)</strong>:
+              <br /><span class="font-semibold text-blue-950">Farther targets = slower • Larger targets = faster &amp; more accurate.</span>
+            </p>
+            <div class="bg-white/75 rounded-xl p-2.5 border border-blue-200 text-xs space-y-1.5 text-slate-800">
+              <p class="font-bold text-slate-900">Actionable UI Design Lessons:</p>
+              <p>✅ <strong>Enlarge key actions:</strong> Make primary/frequent buttons big; avoid tiny distant buttons.</p>
+              <p>✅ <strong>Reduce travel distance:</strong> Group related controls &amp; place common actions near current focus.</p>
+              <p>✅ <strong>Use screen edges &amp; corners:</strong> Edges/corners act as "infinite" targets because the cursor stops at screen boundaries.</p>
+              <p>✅ <strong>Smart menus:</strong> Use <strong>context menus</strong> (appear right at cursor) and <strong>pie menus</strong> (all options equidistant from center).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 14.6: Real Usage Analytics & Integrating Methods -->
+        <article class="sticky-card note-u14 rounded-2xl p-5 shadow-sm flex flex-col justify-between" data-unit="unit14">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-200/80 px-2.5 py-0.5 rounded-lg">14.6 Analytics</span>
+              <span class="text-lg" aria-hidden="true">📈</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Real Usage Analytics &amp; Integration</h3>
+            <div class="text-xs text-slate-800 space-y-2">
+              <p><strong>Sources:</strong> Web analytics (views/exits), Product analytics (feature paths), Session recordings (confusion replays), A/B tools.</p>
+              <div class="bg-white/75 rounded-xl p-2.5 border border-blue-200 space-y-1">
+                <p class="font-bold text-slate-900">Key Analytics Metrics:</p>
+                <p>• <strong>Engagement:</strong> Page views, <strong>Bounce rate</strong> (leave immediately), Session duration.</p>
+                <p>• <strong>Goals:</strong> Conversion rate, Task success rate.</p>
+                <p>• <strong>Drop-off:</strong> <strong>Funnel drop-off</strong> pinpoints the exact step where users abandon.</p>
+              </div>
+              <p class="text-blue-950 font-semibold">
+                🧩 Big Picture: Analytics shows <em>WHAT</em> happens at scale; User Testing explains <em>WHY</em>; Experiments prove <em>cause-and-effect</em>; Models guide <em>early choices</em>.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         QUICK COMPARISON TABLES SECTION
+         ========================================================= -->
+    <section id="section-tables" data-unit-section="tables" class="space-y-6">
+      <div class="pb-3 border-b-2 border-emerald-300">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-200 text-emerald-900">
+          Rapid Exam Reference
+        </span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Side-by-Side Comparison Tables</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Table 1: Unit 13 Inquiry & Inspection Methods -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-amber-50 border-b border-amber-200">
+            <h3 class="font-bold text-slate-900">Unit 13: When to Choose Each Method</h3>
+          </div>
+          <div class="table-wrap overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-2.5 font-bold">Method</th>
+                  <th class="px-4 py-2.5 font-bold">Best For</th>
+                  <th class="px-4 py-2.5 font-bold">Key Limitation</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">Interviews</td>
+                  <td class="px-4 py-2.5">Deep needs, motivations, &amp; follow-ups</td>
+                  <td class="px-4 py-2.5">Time-heavy &amp; subjective</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">Focus Groups (5–10)</td>
+                  <td class="px-4 py-2.5">Shared reactions &amp; brainstorming</td>
+                  <td class="px-4 py-2.5">Groupthink &amp; dominant voices</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">Questionnaires</td>
+                  <td class="px-4 py-2.5">Quantifiable attitudes at large scale</td>
+                  <td class="px-4 py-2.5">No probing; self-reporting bias</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">Heuristic Eval (3–5)</td>
+                  <td class="px-4 py-2.5">Fast, cheap UI guideline violations</td>
+                  <td class="px-4 py-2.5">Misses real-world user context</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">Cognitive Walkthrough</td>
+                  <td class="px-4 py-2.5">First-time (novice) learnability</td>
+                  <td class="px-4 py-2.5">Narrow task-by-task focus</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2: Unit 14 Evaluation & Modeling Methods -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 bg-blue-50 border-b border-blue-200">
+            <h3 class="font-bold text-slate-900">Unit 14: Strengths &amp; Limits Summary</h3>
+          </div>
+          <div class="table-wrap overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-2.5 font-bold">Method</th>
+                  <th class="px-4 py-2.5 font-bold">Core Strength</th>
+                  <th class="px-4 py-2.5 font-bold">Key Limitation</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">User Testing</td>
+                  <td class="px-4 py-2.5">Reveals real breakdowns &amp; <em>why</em></td>
+                  <td class="px-4 py-2.5">Needs time &amp; recruiting users</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">Controlled Experiments</td>
+                  <td class="px-4 py-2.5">Proves cause-and-effect (IV &rarr; DV)</td>
+                  <td class="px-4 py-2.5">Can feel artificial &amp; complex</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">Predictive Models</td>
+                  <td class="px-4 py-2.5">Estimates time/effort without users</td>
+                  <td class="px-4 py-2.5">Covers narrow, error-free tasks</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-2.5 font-semibold text-slate-900">Real Usage Analytics</td>
+                  <td class="px-4 py-2.5">Scales to many users; shows <em>what</em></td>
+                  <td class="px-4 py-2.5">Does not explain <em>why</em> users struggle</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>IHCI Study Reviewer • Units 13 &amp; 14 (USTP College of Information Technology and Computing)</p>
+      <p>Tip: Use the search bar above to quickly verify terms during your review.</p>
+    </div>
+  </footer>
+
+  <!-- Lightweight Vanilla JS for Tab Filtering & Live Search -->
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const sections = document.querySelectorAll('[data-unit-section]');
+      const stickyCards = document.querySelectorAll('.sticky-card');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const emptyState = document.getElementById('emptyState');
+      const resetAllBtn = document.getElementById('resetAllBtn');
+
+      let activeFilter = 'all';
+
+      // Update active tab styling and filter visible sections/cards
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle('hidden', query.length === 0);
+
+        let visibleItemsCount = 0;
+
+        sections.forEach((section) => {
+          const sectionType = section.getAttribute('data-unit-section');
+          const matchesTab = activeFilter === 'all' || activeFilter === sectionType;
+
+          if (!matchesTab) {
+            section.classList.add('hidden');
+            return;
+          }
+
+          // For card-based sections, filter individual sticky notes by search query
+          const cardsInSection = section.querySelectorAll('.sticky-card');
+          if (cardsInSection.length > 0) {
+            let sectionVisibleCards = 0;
+            cardsInSection.forEach((card) => {
+              const text = card.textContent.toLowerCase();
+              const isMatch = query === '' || text.includes(query);
+              card.classList.toggle('hidden', !isMatch);
+              if (isMatch) {
+                sectionVisibleCards++;
+                visibleItemsCount++;
+              }
+            });
+            section.classList.toggle('hidden', sectionVisibleCards === 0);
+          } else {
+            // For comparison tables section
+            const text = section.textContent.toLowerCase();
+            const isMatch = query === '' || text.includes(query);
+            section.classList.toggle('hidden', !isMatch);
+            if (isMatch) visibleItemsCount++;
+          }
+        });
+
+        emptyState.classList.toggle('hidden', visibleItemsCount > 0);
+      }
+
+      // Handle Tab Clicks
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+
+          // Reset button styles
+          tabButtons.forEach((b) => {
+            b.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+            const f = b.getAttribute('data-filter');
+            if (f === 'all') b.classList.add('bg-slate-100', 'text-slate-800');
+            if (f === 'unit13') b.classList.add('bg-amber-100', 'text-amber-900');
+            if (f === 'unit14') b.classList.add('bg-blue-100', 'text-blue-900');
+            if (f === 'tables') b.classList.add('bg-emerald-100', 'text-emerald-900');
+          });
+
+          // Highlight active button
+          btn.classList.remove(
+            'bg-slate-100', 'text-slate-800',
+            'bg-amber-100', 'text-amber-900',
+            'bg-blue-100', 'text-blue-900',
+            'bg-emerald-100', 'text-emerald-900'
+          );
+          btn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+
+          applyFilters();
+        });
+      });
+
+      // Handle Live Search Input
+      searchInput.addEventListener('input', applyFilters);
+
+      // Clear search button
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+
+      // Reset all filters from empty state
+      resetAllBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        tabButtons[0].click();
+      });
+    })();
+  </script>
+</body>
+</html>
